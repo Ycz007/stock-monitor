@@ -1,0 +1,267 @@
+{
+    "info": {
+        "name": "证券分时数据监控系统 API",
+        "description": "SMSYS REST API 接口测试集合\n\n后端地址: http://localhost:8080\n\n包含6个接口:\n- GET /api/health 健康检查\n- GET /api/index/china 中国指数列表\n- GET /api/calendar/newstock 新股日历\n- GET /api/news/express 证券快讯\n- POST /api/news/read/{id} 标记已读\n- GET /api/hsgt/detail 港股通详情\n- GET /api/sector/flow 板块资金流",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        {
+            "key": "baseUrl",
+            "value": "http://localhost:8080",
+            "type": "string"
+        }
+    ],
+    "item": [
+        {
+            "name": "健康检查",
+            "item": [
+                {
+                    "name": "GET /api/health",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "pm.test('状态码200', () => { pm.response.to.have.status(200); });",
+                                    "pm.test('响应code=200', () => {",
+                                    "    var json = pm.response.json();",
+                                    "    pm.expect(json.code).to.eql(200);",
+                                    "    pm.expect(json.msg).to.eql('success');",
+                                    "});"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{baseUrl}}/api/health",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["api", "health"]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "中国指数",
+            "item": [
+                {
+                    "name": "GET /api/index/china?page=1&size=10",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "pm.test('状态码200', () => { pm.response.to.have.status(200); });",
+                                    "pm.test('响应包含分页数据', () => {",
+                                    "    var json = pm.response.json();",
+                                    "    pm.expect(json.code).to.eql(200);",
+                                    "    pm.expect(json.data).to.have.property('records');",
+                                    "    pm.expect(json.data).to.have.property('total');",
+                                    "    pm.expect(json.data).to.have.property('pages');",
+                                    "    pm.expect(json.data).to.have.property('current');",
+                                    "    pm.expect(json.data).to.have.property('size');",
+                                    "});",
+                                    "pm.test('records是数组', () => {",
+                                    "    var json = pm.response.json();",
+                                    "    pm.expect(json.data.records).to.be.an('array');",
+                                    "});"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{baseUrl}}/api/index/china?page=1&size=10",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["api", "index", "china"],
+                            "query": [
+                                {"key": "page", "value": "1"},
+                                {"key": "size", "value": "10"}
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "新股日历",
+            "item": [
+                {
+                    "name": "GET /api/calendar/newstock?page=1&size=10",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "pm.test('状态码200', () => { pm.response.to.have.status(200); });",
+                                    "pm.test('响应包含分页数据', () => {",
+                                    "    var json = pm.response.json();",
+                                    "    pm.expect(json.code).to.eql(200);",
+                                    "    pm.expect(json.data).to.have.property('records');",
+                                    "    pm.expect(json.data.records).to.be.an('array');",
+                                    "});"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{baseUrl}}/api/calendar/newstock?page=1&size=10",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["api", "calendar", "newstock"],
+                            "query": [
+                                {"key": "page", "value": "1"},
+                                {"key": "size", "value": "10"}
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "证券快讯",
+            "item": [
+                {
+                    "name": "GET /api/news/express?page=1&size=10",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "pm.test('状态码200', () => { pm.response.to.have.status(200); });",
+                                    "pm.test('响应包含快讯列表', () => {",
+                                    "    var json = pm.response.json();",
+                                    "    pm.expect(json.code).to.eql(200);",
+                                    "    pm.expect(json.data.records).to.be.an('array');",
+                                    "});"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{baseUrl}}/api/news/express?page=1&size=10",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["api", "news", "express"],
+                            "query": [
+                                {"key": "page", "value": "1"},
+                                {"key": "size", "value": "10"}
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "POST /api/news/read/1 标记已读",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "pm.test('状态码200', () => { pm.response.to.have.status(200); });",
+                                    "pm.test('标记已读成功', () => {",
+                                    "    var json = pm.response.json();",
+                                    "    pm.expect(json.code).to.eql(200);",
+                                    "});"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "url": {
+                            "raw": "{{baseUrl}}/api/news/read/1",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["api", "news", "read", "1"]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "港股通",
+            "item": [
+                {
+                    "name": "GET /api/hsgt/detail",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "pm.test('状态码200', () => { pm.response.to.have.status(200); });",
+                                    "pm.test('响应包含港股通数据', () => {",
+                                    "    var json = pm.response.json();",
+                                    "    pm.expect(json.code).to.eql(200);",
+                                    "    pm.expect(json.data).to.be.an('array');",
+                                    "});",
+                                    "pm.test('数据包含direction和market字段', () => {",
+                                    "    var json = pm.response.json();",
+                                    "    if (json.data.length > 0) {",
+                                    "        pm.expect(json.data[0]).to.have.property('direction');",
+                                    "        pm.expect(json.data[0]).to.have.property('market');",
+                                    "        pm.expect(json.data[0]).to.have.property('netInflow');",
+                                    "        pm.expect(json.data[0]).to.have.property('balance');",
+                                    "    }",
+                                    "});"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{baseUrl}}/api/hsgt/detail",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["api", "hsgt", "detail"]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "板块资金流",
+            "item": [
+                {
+                    "name": "GET /api/sector/flow",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "pm.test('状态码200', () => { pm.response.to.have.status(200); });",
+                                    "pm.test('响应包含topUp和topDown', () => {",
+                                    "    var json = pm.response.json();",
+                                    "    pm.expect(json.code).to.eql(200);",
+                                    "    pm.expect(json.data).to.have.property('topUp');",
+                                    "    pm.expect(json.data).to.have.property('topDown');",
+                                    "    pm.expect(json.data.topUp).to.be.an('array');",
+                                    "    pm.expect(json.data.topDown).to.be.an('array');",
+                                    "});"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{baseUrl}}/api/sector/flow",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["api", "sector", "flow"]
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}
